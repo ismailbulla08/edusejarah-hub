@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#140f0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EduSejarah" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>EduSejarah — Command Hub</title>
+  <style>
+    :root {
+      --bg-deep: #0b0907;
+      --bg-surface: #16110c;
+      --bg-card: rgba(28, 21, 15, 0.78);
+      --bg-card-hover: rgba(42, 31, 21, 0.92);
+      --border-gold: rgba(229, 185, 76, 0.28);
+      --border-gold-strong: rgba(229, 185, 76, 0.65);
+      --gold: #e5b94c;
+      --gold-light: #fef08a;
+      --crimson: #b91c1c;
+      --crimson-dark: #7f1d1d;
+      --ivory: #f8f4e8;
+      --muted: #b8a894;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 18px;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(153, 27, 27, 0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 20%, rgba(229, 185, 76, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #16110b 0%, #0b0907 100%);
+      color: var(--ivory);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    /* Pola Batik Kawung Samar di Latar */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cellipse cx='45' cy='20' rx='9' ry='15' fill='none' stroke='%23e5b94c' stroke-width='1.3'/%3E%3Cellipse cx='45' cy='70' rx='9' ry='15' fill='none' stroke='%23e5b94c' stroke-width='1.3'/%3E%3Cellipse cx='20' cy='45' rx='15' ry='9' fill='none' stroke='%23e5b94c' stroke-width='1.3'/%3E%3Cellipse cx='70' cy='45' rx='15' ry='9' fill='none' stroke='%23e5b94c' stroke-width='1.3'/%3E%3Ccircle cx='45' cy='45' r='3' fill='%23e5b94c'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    /* Header Brand + Clock */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 16px 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      line-height: 1;
+    }
+
+    .brand-edu {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--ivory);
+    }
+
+    .brand-sejarah {
+      font-size: 23px;
+      font-weight: 800;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 2.6px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .clock-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(127, 29, 29, 0.55);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+
+    /* Hero Countdown Banner */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title h2 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-main {
+      background:
+        linear-gradient(135deg, rgba(127, 29, 29, 0.42), rgba(22, 17, 12, 0.92)),
+        var(--bg-card);
+      border: 1px solid var(--border-gold-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .hero-heading {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 24px;
+      line-height: 1.25;
+      color: var(--ivory);
+    }
+
+    .countdown-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-chip {
+      background: rgba(11, 9, 7, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      min-width: 140px;
+    }
+
+    .countdown-chip small {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .countdown-chip strong {
+      font-size: 20px;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 8px 22px rgba(185, 28, 28, 0.35);
+    }
+
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-gold);
+      color: var(--ivory);
+    }
+
+    .btn-ghost:hover { background: rgba(229, 185, 76, 0.14); }
+
+    /* Grid Kartu Akses Cepat */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 22px 0 12px;
+    }
+
+    .section-header h3 {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .quick-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--ivory);
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 15px 16px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-gold-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .quick-card:active { transform: scale(0.98); }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+      background: rgba(229, 185, 76, 0.12);
+      border: 1px solid rgba(229, 185, 76, 0.3);
+    }
+
+    .card-info { min-width: 0; }
+    .card-info strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-top: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-auto { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+    .badge-manual { background: rgba(245, 158, 11, 0.18); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    /* Live GitHub Actions Runs */
+    .runs-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .run-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(11, 9, 7, 0.6);
+      border: 1px solid rgba(229, 185, 76, 0.18);
+      text-decoration: none;
+      color: var(--ivory);
+      transition: border-color 0.15s ease;
+    }
+
+    .run-item:hover { border-color: var(--gold); }
+
+    .run-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .st-success { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .st-failure { background: var(--red); box-shadow: 0 0 8px var(--red); }
+    .st-progress { background: var(--amber); animation: pulse 1.2s infinite; }
+
+    .run-meta strong {
+      display: block;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .run-meta small {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Two-column Tools: Checklist & Caption Scratchpad */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(11, 9, 7, 0.55);
+      border: 1px solid rgba(229, 185, 76, 0.16);
+      cursor: pointer;
+      font-size: 13.5px;
+      user-select: none;
+    }
+
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .check-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 145px;
+      background: rgba(11, 9, 7, 0.72);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus { border-color: var(--gold); }
+
+    .small-btn {
+      background: rgba(229, 185, 76, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .small-btn:hover { background: rgba(229, 185, 76, 0.24); }
+
+    /* Bottom Navigation Bar (Mobile App Feel) */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(17, 13, 9, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-gold);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    .mobile-nav a.active,
+    .mobile-nav a:active {
+      color: var(--gold-light);
+      background: rgba(229, 185, 76, 0.12);
+    }
+
+    .mobile-nav .nav-ico { font-size: 19px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      transition: transform 0.25s ease;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 840px) {
+      .hero-grid, .tools-grid { grid-template-columns: 1fr; }
+      .hero-heading { font-size: 20px; }
+      .cards-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .quick-card { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+      .mobile-nav { display: flex; }
+      .topbar { padding: 14px 16px; }
+    }
+
+    @media (max-width: 420px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .quick-card { flex-direction: row; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Tersalin!</div>
+
+  <div class="container">
+    <!-- TOP BAR -->
+    <header class="topbar" id="sec-home">
+      <div class="brand">
+        <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="gGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#8a6216" />
+            </linearGradient>
+            <linearGradient id="gCrim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#991b1b" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </linearGradient>
+          </defs>
+          <path d="M32 4 L56 14 V34 C56 48 44 56 32 60 C20 56 8 48 8 34 V14 Z" fill="url(#gCrim)" stroke="url(#gGold)" stroke-width="3.2" />
+          <path d="M32 14 L34.8 22.5 L43 25 L34.8 27.5 L32 36 L29.2 27.5 L21 25 L29.2 22.5 Z" fill="url(#gGold)" />
+          <path d="M19 42 Q25 38 32 42 Q39 38 45 42 V46 Q39 42 32 46 Q25 42 19 46 Z" fill="#fef3c7" />
+        </svg>
+        <div>
+          <div class="brand-title">
+            <span class="brand-edu">EDU</span>
+            <span class="brand-sejarah">Sejarah</span>
+          </div>
+          <div class="brand-sub">COMMAND HUB • MOBILE & DESKTOP</div>
+        </div>
+      </div>
+
+      <div class="clock-box">
+        <div class="pill-status">
+          <span class="dot-live"></span>
+          <span id="liveClock">Memuat jam...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO & LIVE GITHUB ACTIONS -->
+    <section class="hero-grid">
+      <div class="panel hero-main">
+        <div>
+          <div class="hero-kicker">✦ Sejarah Kelam & Misteri Nyata Nusantara</div>
+          <h1 class="hero-heading" style="margin-top: 6px;">Pusat Kontrol 1-Klik GitHub & Media Sosial</h1>
+        </div>
+
+        <div class="countdown-row">
+          <div class="countdown-chip">
+            <small>Jadwal Berikutnya</small>
+            <strong id="nextScheduleLabel">13:00 WITA</strong>
+          </div>
+          <div class="countdown-chip">
+            <small>Hitung Mundur</small>
+            <strong id="countdownText">--:--:--</strong>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/ismailbulla08/virtual-ai-shorts/actions" target="_blank" rel="noopener">
+            ⚡ Buka GitHub Actions (Ambil Video & Caption)
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ismailbulla08/virtual-ai-shorts/actions/workflows/daily-episode.yml" target="_blank" rel="noopener">
+            ▶ Jalankan Manual (Run Workflow)
+          </a>
+        </div>
+      </div>
+
+      <!-- LIVE FEED 5 RUN TERAKHIR -->
+      <div class="panel" id="sec-runs">
+        <div class="panel-title">
+          <h2>📡 Status Run GitHub Terbaru</h2>
+          <button class="small-btn" onclick="fetchGitHubRuns()">↻ Refresh</button>
+        </div>
+        <div id="runsContainer" class="runs-list">
+          <div style="font-size: 13px; color: var(--muted);">Memuat riwayat GitHub Actions...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AKSES CEPAT GITHUB -->
+    <div class="section-header" id="sec-github">
+      <h3>🐙 Akses Cepat GitHub (virtual-ai-shorts)</h3>
+    </div>
+    <section class="cards-grid">
+      <a class="quick-card" href="https://github.com/ismailbulla08/virtual-ai-shorts" target="_blank" rel="noopener">
+        <div class="card-icon">📦</div>
+        <div class="card-info">
+          <strong>Repository Utama</strong>
+          <span>Lihat semua file & unggah update</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://github.com/ismailbulla08/virtual-ai-shorts/actions" target="_blank" rel="noopener">
+        <div class="card-icon">🎬</div>
+        <div class="card-info">
+          <strong>Actions & Artifacts</strong>
+          <span>Unduh MP4 & salin Caption</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://github.com/ismailbulla08/virtual-ai-shorts/settings/variables/actions" target="_blank" rel="noopener">
+        <div class="card-icon">⚙️</div>
+        <div class="card-info">
+          <strong>Variables & Secrets</strong>
+          <span>Atur TARGET_PLATFORMS & Token</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://github.com/ismailbulla08/virtual-ai-shorts/tree/main/src/agents" target="_blank" rel="noopener">
+        <div class="card-icon">🤖</div>
+        <div class="card-info">
+          <strong>Folder 6 Agents</strong>
+          <span>Cek prompt Agent 1 sampai 6</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://github.com/ismailbulla08/virtual-ai-shorts/blob/main/.github/workflows/daily-episode.yml" target="_blank" rel="noopener">
+        <div class="card-icon">🗓️</div>
+        <div class="card-info">
+          <strong>Jadwal Workflow</strong>
+          <span>Edit daily-episode.yml (2×/hari)</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- AKSES CEPAT MEDIA SOSIAL & API -->
+    <div class="section-header" id="sec-social">
+      <h3>📱 Media Sosial & Studio Kreator (Mode Hybrid)</h3>
+    </div>
+    <section class="cards-grid">
+      <a class="quick-card" href="https://www.facebook.com/reels/create" target="_blank" rel="noopener">
+        <div class="card-icon">📘</div>
+        <div class="card-info">
+          <strong>FB Pro (Akun Utama)</strong>
+          <span>Upload Reels original + salin caption</span>
+          <span class="badge-tag badge-manual">UPLOAD MANUAL</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener">
+        <div class="card-icon">🎵</div>
+        <div class="card-info">
+          <strong>TikTok Studio</strong>
+          <span>Upload video + sound trending</span>
+          <span class="badge-tag badge-manual">UPLOAD MANUAL</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://studio.youtube.com/" target="_blank" rel="noopener">
+        <div class="card-icon">▶️</div>
+        <div class="card-info">
+          <strong>YouTube Studio</strong>
+          <span>Pantau Shorts, views & subscriber</span>
+          <span class="badge-tag badge-auto">AUTO-UPLOAD</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://www.instagram.com/" target="_blank" rel="noopener">
+        <div class="card-icon">📸</div>
+        <div class="card-info">
+          <strong>Instagram Reels</strong>
+          <span>Cek Reels tayang & balas komentar</span>
+          <span class="badge-tag badge-auto">AUTO-UPLOAD</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">
+        <div class="card-icon">☁️</div>
+        <div class="card-info">
+          <strong>Cloudflare Workers AI</strong>
+          <span>Cek kuota harian 10.000 neurons</span>
+        </div>
+      </a>
+      <a class="quick-card" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">
+        <div class="card-icon">✨</div>
+        <div class="card-info">
+          <strong>Google AI Studio</strong>
+          <span>Kelola API Key Gemini</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- CHECKLIST HARIAN & CATATAN CAPTION -->
+    <section class="tools-grid" id="sec-tools">
+      <div class="panel">
+        <div class="panel-title">
+          <h2>✅ Checklist Harian (Opsi B Hybrid)</h2>
+          <button class="small-btn" onclick="resetChecklist()">Reset</button>
+        </div>
+        <div class="checklist" id="checklistBox"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h2>📋 Kotak Salin Caption & Ide</h2>
+          <button class="small-btn" onclick="copyNotes()">Salin Teks</button>
+        </div>
+        <textarea id="captionNotes" placeholder="Tempel caption/hashtag dari GitHub Actions di sini, atau tulis ide topik misteri sejarah untuk episode berikutnya..."></textarea>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAV KHUSUS MOBILE -->
+  <nav class="mobile-nav" aria-label="Navigasi Cepat">
+    <a href="#sec-home" class="active"><span class="nav-ico">🏠</span><span>Beranda</span></a>
+    <a href="#sec-github"><span class="nav-ico">🐙</span><span>GitHub</span></a>
+    <a href="#sec-social"><span class="nav-ico">📱</span><span>Medsos</span></a>
+    <a href="#sec-tools"><span class="nav-ico">📋</span><span>Catatan</span></a>
+  </nav>
+
+  <script>
+    const REPO = 'ismailbulla08/virtual-ai-shorts';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // 1. Jam Live & Hitung Mundur Jadwal GitHub Actions (05:00 UTC & 12:00 UTC)
+    function updateClockAndCountdown() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const dateStr = now.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+      document.getElementById('liveClock').textContent = `${dateStr} • ${timeStr}`;
+
+      // Jadwal cron GitHub: 05:00 UTC (12:00 WIB / 13:00 WITA) dan 12:00 UTC (19:00 WIB / 20:00 WITA)
+      const candidates = [];
+      for (let dayOffset = 0; dayOffset <= 1; dayOffset++) {
+        for (const utcHour of [5, 12]) {
+          const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, utcHour, 0, 0));
+          if (d > now) candidates.push(d);
+        }
+      }
+      const next = candidates[0];
+      const diffMs = Math.max(0, next - now);
+      const hrs = String(Math.floor(diffMs / 3600000)).padStart(2, '0');
+      const mins = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, '0');
+      const secs = String(Math.floor((diffMs % 60000) / 1000)).padStart(2, '0');
+
+      const localLabel = next.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('nextScheduleLabel').textContent = `${localLabel} (Lokal)`;
+      document.getElementById('countdownText').textContent = `${hrs}:${mins}:${secs}`;
+    }
+    updateClockAndCountdown();
+    setInterval(updateClockAndCountdown, 1000);
+
+    // 2. Ambil Status 5 Run Terakhir GitHub Actions secara Live
+    async function fetchGitHubRuns() {
+      const box = document.getElementById('runsContainer');
+      box.innerHTML = '<div style="font-size:13px;color:var(--muted);">Mengambil status terbaru dari GitHub...</div>';
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/actions/runs?per_page=5`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const runs = data.workflow_runs || [];
+        if (runs.length === 0) {
+          box.innerHTML = '<div style="font-size:13px;color:var(--muted);">Belum ada riwayat run.</div>';
+          return;
+        }
+        box.innerHTML = runs.map((r) => {
+          const dotClass =
+            r.status !== 'completed' ? 'st-progress' :
+            r.conclusion === 'success' ? 'st-success' : 'st-failure';
+          const statusText =
+            r.status !== 'completed' ? 'Sedang berjalan...' :
+            r.conclusion === 'success' ? 'Berhasil' : (r.conclusion || 'Gagal');
+          const t = new Date(r.created_at).toLocaleString('id-ID', {
+            day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit'
+          });
+          return `
+            <a class="run-item" href="${r.html_url}" target="_blank" rel="noopener">
+              <div class="run-left">
+                <span class="status-dot ${dotClass}"></span>
+                <div class="run-meta">
+                  <strong>#${r.run_number} • ${r.name || 'Daily AI History Shorts'}</strong>
+                  <small>${statusText} • ${t}</small>
+                </div>
+              </div>
+              <span style="font-size:12px;color:var(--gold);font-weight:800;">Buka →</span>
+            </a>
+          `;
+        }).join('');
+      } catch {
+        box.innerHTML = `
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.5;">
+            Tidak dapat memuat status otomatis (repo private atau batas API). Klik tombol di bawah untuk cek langsung:
+          </div>
+          <a class="btn btn-ghost" style="margin-top:8px;" href="https://github.com/${REPO}/actions" target="_blank" rel="noopener">
+            Buka Tab GitHub Actions →
+          </a>
+        `;
+      }
+    }
+    fetchGitHubRuns();
+
+    // 3. Checklist Harian Tersimpan Otomatis
+    const DEFAULT_TASKS = [
+      'Cek status YouTube Shorts & Instagram Reels (Auto-Upload)',
+      'Unduh final_video.mp4 dari GitHub Actions Artifacts',
+      'Salin Caption & Hashtag dari kotak Summary GitHub',
+      'Upload Reels ke Akun Utama FB Pro',
+      'Upload ke TikTok + tambahkan sound misteri trending',
+      'Balas 3–5 komentar pertama untuk dorong algoritma',
+    ];
+
+    function renderChecklist() {
+      const saved = JSON.parse(localStorage.getItem('edusejarah_checks') || '{}');
+      const box = document.getElementById('checklistBox');
+      box.innerHTML = DEFAULT_TASKS.map((label, idx) => {
+        const checked = Boolean(saved[idx]);
+        return `
+          <label class="check-row ${checked ? 'done' : ''}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheck(${idx}, this.checked)" />
+            <span>${label}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleCheck(idx, val) {
+      const saved = JSON.parse(localStorage.getItem('edusejarah_checks') || '{}');
+      saved[idx] = val;
+      localStorage.setItem('edusejarah_checks', JSON.stringify(saved));
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      localStorage.removeItem('edusejarah_checks');
+      renderChecklist();
+      showToast('Checklist harian direset');
+    }
+    renderChecklist();
+
+    // 4. Kotak Catatan & Salin Cepat
+    const notesEl = document.getElementById('captionNotes');
+    notesEl.value = localStorage.getItem('edusejarah_notes') || '';
+    notesEl.addEventListener('input', () => {
+      localStorage.setItem('edusejarah_notes', notesEl.value);
+    });
+
+    async function copyNotes() {
+      if (!notesEl.value.trim()) {
+        showToast('Kotak catatan masih kosong');
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(notesEl.value);
+        showToast('Caption berhasil disalin!');
+      } catch {
+        notesEl.select();
+        document.execCommand('copy');
+        showToast('Caption berhasil disalin!');
+      }
+    }
+
+    // Highlight active mobile bottom nav on click
+    document.querySelectorAll('.mobile-nav a').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('.mobile-nav a').forEach((a) => a.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

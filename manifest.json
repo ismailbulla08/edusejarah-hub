@@ -1,0 +1,18 @@
+{
+  "name": "EduSejarah Command Hub",
+  "short_name": "EduSejarah",
+  "description": "Pusat kontrol cepat GitHub Actions, YouTube Shorts, Instagram Reels, FB Pro, dan TikTok untuk channel EduSejarah.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0a07",
+  "theme_color": "#1a130c",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2316100a'/%3E%3Cpath d='M96 24 L156 50 V102 C156 138 126 158 96 168 C66 158 36 138 36 102 V50 Z' fill='%23881313' stroke='%23e5b94c' stroke-width='8'/%3E%3Cpath d='M96 48 L104 72 L128 80 L104 88 L96 112 L88 88 L64 80 L88 72 Z' fill='%23f5d061'/%3E%3Cpath d='M60 124 Q78 114 96 124 Q114 114 132 124 V136 Q114 126 96 136 Q78 126 60 136 Z' fill='%23fef3c7'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
