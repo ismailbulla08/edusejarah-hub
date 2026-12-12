@@ -780,11 +780,11 @@
       const dateStr = now.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
       document.getElementById('liveClock').textContent = `${dateStr} • ${timeStr}`;
 
-      // Jadwal cron GitHub: 05:00 UTC (12:00 WIB / 13:00 WITA) dan 12:00 UTC (19:00 WIB / 20:00 WITA)
+      // Jadwal cron GitHub (menit ganjil :17 bebas macet): 04:17 UTC (12:17 WITA) dan 11:17 UTC (19:17 WITA)
       const candidates = [];
       for (let dayOffset = 0; dayOffset <= 1; dayOffset++) {
-        for (const utcHour of [5, 12]) {
-          const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, utcHour, 0, 0));
+        for (const [utcHour, utcMin] of [[4, 17], [11, 17]]) {
+          const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, utcHour, utcMin, 0));
           if (d > now) candidates.push(d);
         }
       }
