@@ -488,6 +488,66 @@
 
     .small-btn:hover { background: rgba(229, 185, 76, 0.24); }
 
+    /* Generator Ide Postingan FB Pro */
+    .gen-panel { margin-top: 20px; }
+    .gen-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .gen-tab {
+      background: rgba(11, 9, 7, 0.65);
+      border: 1px solid rgba(229, 185, 76, 0.25);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gen-tab.active {
+      background: linear-gradient(135deg, #991b1b, #7f1d1d);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .gen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .idea-card {
+      background: rgba(11, 9, 7, 0.68);
+      border: 1px solid rgba(229, 185, 76, 0.24);
+      border-radius: 14px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .idea-cat {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .idea-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ivory);
+      white-space: pre-line;
+    }
+    .idea-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 840px) {
+      .gen-grid { grid-template-columns: 1fr; }
+    }
+
     /* Bottom Navigation Bar (Mobile App Feel) */
     .mobile-nav {
       display: none;
@@ -735,6 +795,25 @@
       </a>
     </section>
 
+    <!-- GENERATOR POSTINGAN PANCING KOMENTAR FB PRO -->
+    <section class="panel gen-panel" id="sec-fbgen">
+      <div class="panel-title">
+        <h2>🔥 Generator Postingan & Pin Komentar FB Pro</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="small-btn" onclick="generateFbIdeas()">🎲 Acak 3 Ide Baru</button>
+          <a class="small-btn" style="text-decoration:none;" href="https://www.facebook.com/" target="_blank" rel="noopener">📘 Buka FB</a>
+        </div>
+      </div>
+      <div class="gen-tabs" id="genTabs">
+        <button class="gen-tab active" onclick="setGenCategory('all', this)">Semua</button>
+        <button class="gen-tab" onclick="setGenCategory('daerah', this)">📍 Sebut Daerah</button>
+        <button class="gen-tab" onclick="setGenCategory('misteri', this)">🕯️ Misteri & Sejarah</button>
+        <button class="gen-tab" onclick="setGenCategory('pilih', this)">⚖️ Pilih Mana / Debat</button>
+        <button class="gen-tab" onclick="setGenCategory('pin', this)">📌 Pin Komentar Reels</button>
+      </div>
+      <div class="gen-grid" id="fbIdeasBox"></div>
+    </section>
+
     <!-- CHECKLIST HARIAN & CATATAN CAPTION -->
     <section class="tools-grid" id="sec-tools">
       <div class="panel">
@@ -760,6 +839,7 @@
     <a href="#sec-home" class="active"><span class="nav-ico">🏠</span><span>Beranda</span></a>
     <a href="#sec-github"><span class="nav-ico">🐙</span><span>GitHub</span></a>
     <a href="#sec-social"><span class="nav-ico">📱</span><span>Medsos</span></a>
+    <a href="#sec-fbgen"><span class="nav-ico">🔥</span><span>FB Pro</span></a>
     <a href="#sec-tools"><span class="nav-ico">📋</span><span>Catatan</span></a>
   </nav>
 
@@ -909,6 +989,88 @@
         showToast('Caption berhasil disalin!');
       }
     }
+
+    // 5. Generator Postingan Pancing Komentar FB Pro (32 Template Anti-Spam & Ramah Algoritma)
+    const FB_IDEAS = [
+      { cat: 'daerah', label: '📍 Sebut Daerah', text: 'Setiap daerah di Indonesia pasti punya 1 cerita sejarah atau misteri lokal yang melegenda.\n\nDi kota/kabupaten kalian, kisah paling terkenal apa? Tulis nama daerahnya di komentar!' },
+      { cat: 'daerah', label: '📍 Sebut Daerah', text: 'Absen dulu yuk! Daerah mana yang paling banyak punya bangunan tua peninggalan zaman Belanda atau kerajaan kuno?\n\nTulis nama kotamu + nama bangunannya di bawah 👇' },
+      { cat: 'daerah', label: '📍 Sebut Daerah', text: 'Kalau aku bikin episode khusus membahas sejarah kelam dari daerahmu, kisah apa yang wajib banget diangkat?\n\nTulis nama daerah & peristiwanya di komentar, yang paling banyak di-like bakal langsung kita bahas!' },
+      { cat: 'daerah', label: '📍 Sebut Daerah', text: 'Ada yang tinggal dekat benteng tua, candi, atau bekas rel kereta zaman kolonial?\n\nCeritain dong satu fakta unik atau cerita warga sekitar tempat itu! Kota mana nih?' },
+      { cat: 'daerah', label: '📍 Sebut Daerah', text: 'Dari Sabang sampai Merauke, pahlawan daerah mana yang menurut kalian kisahnya masih jarang diceritakan di buku sekolah?\n\nSebutkan nama tokoh & asal daerahnya di komentar!' },
+      { cat: 'daerah', label: '📍 Sebut Daerah', text: 'Pernah dengar nama tempat di daerahmu yang asal-usulnya ternyata dari peristiwa sejarah nyata?\n\nCoba bagikan di komentar, biar kita semua ikut tahu!' },
+      { cat: 'misteri', label: '🕯️ Misteri & Sejarah', text: 'Menurut kalian, misteri kapal hantu SS Ourang Medan di Selat Malaka tahun 1947 itu beneran terjadi karena kebocoran gas rahasia, atau cuma legenda pelaut?\n\nTulis pendapatmu di komentar!' },
+      { cat: 'misteri', label: '🕯️ Misteri & Sejarah', text: 'Keris Mpu Gandring dikisahkan menelan 7 nyawa penguasa Singasari secara beruntun.\n\nMenurut kalian: itu benar-benar kutukan, atau murni efek balas dendam politik di dalam istana? 🤔' },
+      { cat: 'misteri', label: '🕯️ Misteri & Sejarah', text: 'Fakta sejarah sering kali lebih mengerikan daripada film horor.\n\nDari semua peristiwa sejarah Nusantara yang pernah kalian dengar, mana yang paling bikin merinding? Tulis di bawah 👇' },
+      { cat: 'misteri', label: '🕯️ Misteri & Sejarah', text: 'Kenapa ya banyak benteng dan gedung tua era kolonial di Indonesia punya ruang bawah tanah yang tertutup rapat?\n\nAda yang pernah masuk ke salah satunya? Gimana rasanya?' },
+      { cat: 'misteri', label: '🕯️ Misteri & Sejarah', text: 'Dulu pelaut Nusantara punya Kapal Jung Jawa yang ukurannya jauh lebih besar dari kapal Eropa dan tahan tembakan meriam.\n\nMenurut kalian, kenapa teknologi sebesar itu bisa hilang begitu saja dari catatan umum?' },
+      { cat: 'misteri', label: '🕯️ Misteri & Sejarah', text: 'Jika suatu hari ditemukan catatan rahasia kerajaan kuno Nusantara yang belum pernah dibuka ke publik, rahasia kerajaan mana yang paling ingin kalian baca duluan?\n\nMajapahit, Sriwijaya, atau Mataram?' },
+      { cat: 'pilih', label: '⚖️ Pilih Mana / Debat', text: 'Kalau dikasih mesin waktu 1 hari saja, kalian pilih menyaksikan langsung:\nA. Kejayaan Kerajaan Majapahit\nB. Momen Proklamasi 17 Agustus 1945\n\nPilih A atau B, dan apa alasannya?' },
+      { cat: 'pilih', label: '⚖️ Pilih Mana / Debat', text: 'Tim mana nih kalian?\n1. Percaya kisah sejarah kelam lebih seru kalau dibahas fakta ilmiahnya saja\n2. Lebih seru kalau dibahas sisi misterinya juga\n\nTulis angka 1 atau 2 di komentar!' },
+      { cat: 'pilih', label: '⚖️ Pilih Mana / Debat', text: 'Menurut kalian, strategi perang siapa yang paling bikin Belanda kewalahan sepanjang sejarah Indonesia?\nA. Perang Gerilya Pangeran Diponegoro\nB. Perlawanan Cut Nyak Dien di Aceh\nC. Siasat Jenderal Soedirman\n\nPilih & beri alasannya!' },
+      { cat: 'pilih', label: '⚖️ Pilih Mana / Debat', text: 'Jujur nih: dulu waktu sekolah, pelajaran Sejarah itu termasuk pelajaran favorit atau pelajaran yang paling bikin ngantuk?\n\nSekarang setelah dewasa, malah jadi suka dengar kisah sejarah nggak? 😄' },
+      { cat: 'pilih', label: '⚖️ Pilih Mana / Debat', text: 'Lebih menegangkan mana menurut kalian:\n1. Misteri hilangnya kapal di laut lepas\n2. Misteri ruang bawah tanah benteng tua\n\nTulis pilihanmu di kolom komentar 👇' },
+      { cat: 'pilih', label: '⚖️ Pilih Mana / Debat', text: 'Kalau disuruh menginap semalam di salah satu situs bersejarah terkenal di Indonesia demi hadiah besar, kalian berani atau langsung nyerah? 😂\n\nJawab jujur di komentar!' },
+      { cat: 'pin', label: '📌 Pin Komentar Reels', text: 'Menurutmu peristiwa di video ini murni takdir sejarah atau ada rahasia yang sengaja disembunyikan? Tulis pendapatmu di sini, aku baca satu-satu! 👇' },
+      { cat: 'pin', label: '📌 Pin Komentar Reels', text: 'Yang sudah nonton sampai habis, kasih nilai 1–10 seberapa merinding kisah ini! Daerah mana lagi yang mau dibahas di episode berikutnya? 👇' },
+      { cat: 'pin', label: '📌 Pin Komentar Reels', text: 'Baru tahu fakta ini hari ini atau sudah pernah dengar sebelumnya? Absen dulu dari kota mana saja yang nonton! 📍👇' },
+      { cat: 'pin', label: '📌 Pin Komentar Reels', text: 'Kalau menurut kalian ada versi cerita lain dari daerah kalian soal peristiwa ini, coba tambahkan di kolom komentar biar kita semua makin kaya wawasan! 👇' },
+      { cat: 'pin', label: '📌 Pin Komentar Reels', text: 'Episode selanjutnya enaknya bahas: (1) Misteri Benteng Kolonial, atau (2) Kisah Pusaka Kerajaan Nusantara? Tulis angka 1 atau 2 ya! 🔥' },
+      { cat: 'pin', label: '📌 Pin Komentar Reels', text: 'Jangan lupa Follow akun ini biar tidak ketinggalan arsip sejarah kelam & misteri nyata Nusantara setiap hari! Komen "LANJUT" kalau suka tema seperti ini 👇' },
+    ];
+
+    let activeGenCat = 'all';
+    let currentShownIdeas = [];
+
+    function setGenCategory(cat, btn) {
+      activeGenCat = cat;
+      document.querySelectorAll('.gen-tab').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      generateFbIdeas();
+    }
+
+    function generateFbIdeas() {
+      const pool = activeGenCat === 'all' ? FB_IDEAS : FB_IDEAS.filter((x) => x.cat === activeGenCat);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      currentShownIdeas = shuffled.slice(0, 3);
+      const box = document.getElementById('fbIdeasBox');
+      box.innerHTML = currentShownIdeas.map((item, idx) => `
+        <div class="idea-card">
+          <div>
+            <div class="idea-cat">${item.label}</div>
+            <div class="idea-text" style="margin-top:8px;">${item.text}</div>
+          </div>
+          <div class="idea-actions">
+            <button class="small-btn" onclick="copyIdea(${idx})">📋 Salin</button>
+            <button class="small-btn" onclick="sendIdeaToNotes(${idx})">✏️ Edit di Catatan</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function copyIdea(idx) {
+      const txt = currentShownIdeas[idx]?.text || '';
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Ide postingan FB Pro tersalin!');
+      } catch {
+        notesEl.value = txt;
+        notesEl.select();
+        document.execCommand('copy');
+        showToast('Ide postingan FB Pro tersalin!');
+      }
+    }
+
+    function sendIdeaToNotes(idx) {
+      const txt = currentShownIdeas[idx]?.text || '';
+      if (!txt) return;
+      notesEl.value = txt;
+      localStorage.setItem('edusejarah_notes', txt);
+      document.getElementById('sec-tools').scrollIntoView({ behavior: 'smooth' });
+      showToast('Dikirim ke Kotak Catatan!');
+    }
+
+    generateFbIdeas();
 
     // Highlight active mobile bottom nav on click
     document.querySelectorAll('.mobile-nav a').forEach((link) => {
