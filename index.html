@@ -860,10 +860,10 @@
       const dateStr = now.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
       document.getElementById('liveClock').textContent = `${dateStr} • ${timeStr}`;
 
-      // Jadwal cron GitHub (menit ganjil :17 bebas macet): 04:17 UTC (12:17 WITA) dan 11:17 UTC (19:17 WITA)
+      // Jadwal otomatis via cron-job.org: 04:15 UTC (12:15 WITA) dan 11:15 UTC (19:15 WITA)
       const candidates = [];
       for (let dayOffset = 0; dayOffset <= 1; dayOffset++) {
-        for (const [utcHour, utcMin] of [[4, 17], [11, 17]]) {
+        for (const [utcHour, utcMin] of [[4, 15], [11, 15]]) {
           const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + dayOffset, utcHour, utcMin, 0));
           if (d > now) candidates.push(d);
         }
