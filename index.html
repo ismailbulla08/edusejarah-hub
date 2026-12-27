@@ -814,6 +814,43 @@
       <div class="gen-grid" id="fbIdeasBox"></div>
     </section>
 
+    <!-- REKOMENDASI PRODUK & PIN KOMENTAR AFFILIATE (KHUSUS FB PRO) -->
+    <section class="panel" id="sec-affiliate" style="margin-bottom: 24px;">
+      <div class="panel-title">
+        <h2>🛒 Affiliate FB Pro — Produk Cocok & Pin Komentar</h2>
+        <button class="small-btn" onclick="pullTitleFromNotes()">📥 Ambil dari Catatan</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <input
+          id="affTopicInput"
+          type="text"
+          placeholder="Ketik atau tempel judul/topik video yang akan di-upload ke FB Pro (misal: Misteri Kapal Hantu SS Ourang Medan)..."
+          style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border-gold);background:rgba(0,0,0,0.35);color:var(--text);font-family:inherit;font-size:13.5px;outline:none;"
+          oninput="renderAffiliateBox()"
+        />
+        <div class="gen-tabs" id="affTabs">
+          <button class="gen-tab active" onclick="setAffCategory('auto', this)">✨ Auto Sesuai Konten</button>
+          <button class="gen-tab" onclick="setAffCategory('tws', this)">🎧 TWS Earphone</button>
+          <button class="gen-tab" onclick="setAffCategory('buku', this)">📖 Buku Sejarah</button>
+          <button class="gen-tab" onclick="setAffCategory('kopi', this)">☕ Kopi Nusantara</button>
+          <button class="gen-tab" onclick="setAffCategory('lampu', this)">🕯️ Lampu Klasik</button>
+          <button class="gen-tab" onclick="setAffCategory('batik', this)">👔 Batik & Jam</button>
+        </div>
+        <div id="affMatchBanner" style="padding:12px 14px;border-radius:12px;background:rgba(229,185,76,0.1);border:1px solid var(--border-gold);font-size:13px;line-height:1.5;color:#fef3c7;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <input
+            id="affLinkInput"
+            type="url"
+            placeholder="Tempel link Affiliate Shopee/FB Anda untuk kategori ini (tersimpan otomatis di perangkat)..."
+            style="flex:1;min-width:220px;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.16);background:rgba(0,0,0,0.35);color:var(--text);font-family:inherit;font-size:13px;outline:none;"
+            oninput="saveAffiliateLink()"
+          />
+          <button class="small-btn" onclick="copyAffiliateComment()">📋 Salin Pin Komentar</button>
+        </div>
+        <textarea id="affPreviewBox" readonly style="min-height:115px;"></textarea>
+      </div>
+    </section>
+
     <!-- CHECKLIST HARIAN & CATATAN CAPTION -->
     <section class="tools-grid" id="sec-tools">
       <div class="panel">
@@ -1071,6 +1108,134 @@
     }
 
     generateFbIdeas();
+
+    // 6. Smart Rekomendasi Produk & Pin Komentar Affiliate (Khusus FB Pro)
+    const AFFILIATE_CATALOG = {
+      tws: {
+        name: '🎧 TWS / Earphone Bass Jernih',
+        idea: 'TWS Baseus / Anker / Lenovo Thinkplus (Rp 60rb – Rp 180rb)',
+        reason: 'Paling cocok untuk episode misteri/horor bersuara narator berat agar terasa lebih merinding.',
+        template:
+          'Biar suasana misteri sejarah di video ini makin terasa merinding, paling pas dengarnya pakai TWS bass jernih! 🎧\n' +
+          'Buat yang cari TWS awet & harga ramah, ini rekomendasi yang saya pakai:\n👉 {LINK}\n\n' +
+          'Menurut kalian gimana kisah episode ini? Tulis pendapatmu di bawah ya! 👇',
+      },
+      buku: {
+        name: '📖 Buku Sejarah & Misteri Nusantara',
+        idea: 'Buku Sejarah Nusantara yang Disembunyikan / Arsip Kerajaan & Perjuangan (Rp 45rb – Rp 120rb)',
+        reason: '100% satu frekuensi dengan audiens EduSejarah yang suka fakta sejarah langka.',
+        template:
+          'Buat yang mau baca lebih dalam arsip & kisah sejarah yang jarang dibahas di buku sekolah, ini rekomendasi bukunya! 📖\n' +
+          '👉 {LINK}\n\n' +
+          'Baru tahu kisah ini hari ini atau sudah pernah dengar sebelumnya? Komen di bawah! 👇',
+      },
+      kopi: {
+        name: '☕ Kopi Khas Nusantara & Tumbler',
+        idea: 'Kopi Bubuk Toraja / Gayo / Robusta Daerah atau Tumbler Tahan Panas (Rp 40rb – Rp 150rb)',
+        reason: 'Sangat nyambung dengan sejarah rempah/maritim Nusantara & audiens FB yang suka ngopi malam.',
+        template:
+          'Paling nikmat nonton kisah sejarah Nusantara sambil ditemani secangkir kopi asli daerah! ☕\n' +
+          'Ini rekomendasi kopi Nusantara favorit yang aromanya mantap:\n👉 {LINK}\n\n' +
+          'Absen dulu, yang nonton dari kota mana saja nih? 👇',
+      },
+      lampu: {
+        name: '🕯️ Lampu Meja Klasik / Warm Light',
+        idea: 'Lampu Meja Vintage Cahaya Hangat / Lampu Tidur Estetik (Rp 50rb – Rp 150rb)',
+        reason: 'Pas dengan atmosfer gelap-misterius situs/benteng tua dan jam tayang malam 19:15 WITA.',
+        template:
+          'Biar suasana kamar makin syahdu saat nonton seri misteri sejarah malam ini, coba pakai lampu meja klasik cahaya hangat! 🕯️\n' +
+          'Link rekomendasi lampu estetik harga ramah ada di sini:\n👉 {LINK}\n\n' +
+          'Berani nggak kalau disuruh berkunjung ke lokasi sejarah ini? Komen di bawah! 👇',
+      },
+      batik: {
+        name: '👔 Batik / Kaos Nusantara & Jam Klasik',
+        idea: 'Kemeja Batik Nusantara / Kaos Tema Sejarah / Jam Tangan Kulit Klasik (Rp 75rb – Rp 200rb)',
+        reason: 'Sangat pas untuk episode kerajaan & pahlawan bagi audiens FB usia 25–50 tahun.',
+        template:
+          'Bangga dengan sejarah besar bangsa kita! Buat yang cari kemeja batik/aksesoris klasik bergaya Nusantara yang rapi & nyaman:\n' +
+          '👉 {LINK}\n\n' +
+          'Tokoh sejarah mana lagi yang wajib kita bahas berikutnya? Tulis di komentar! 👇',
+      },
+    };
+
+    let activeAffMode = 'auto';
+
+    function detectAffKeyFromText(txt) {
+      const t = (txt || '').toLowerCase();
+      if (/hantu|horor|ourang medan|sinyal|morse|suara|mencekam|merinding|kutukan|teror|misteri/.test(t)) return 'tws';
+      if (/rempah|pala|banda|malaka|pelaut|voc|perdagangan|kopi|toraja|aceh|sumatera|jawa|sulawesi/.test(t)) return 'kopi';
+      if (/benteng|penjara|ruang bawah tanah|kastil|changi|lawang sewu|gedung tua|kuburan|malam/.test(t)) return 'lampu';
+      if (/kerajaan|sultan|raja|pahlawan|proklamasi|pejuang|majapahit|sriwijaya|mataram|gowa|buton|nusantara/.test(t)) return 'batik';
+      return 'buku';
+    }
+
+    function getResolvedAffKey() {
+      if (activeAffMode !== 'auto') return activeAffMode;
+      const topic = document.getElementById('affTopicInput')?.value || '';
+      return detectAffKeyFromText(topic);
+    }
+
+    function setAffCategory(mode, btn) {
+      activeAffMode = mode;
+      document.querySelectorAll('#affTabs .gen-tab').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAffiliateBox();
+    }
+
+    function pullTitleFromNotes() {
+      const firstLine = (notesEl.value || '').trim().split('\n')[0] || '';
+      if (!firstLine) {
+        showToast('Kotak catatan masih kosong');
+        return;
+      }
+      document.getElementById('affTopicInput').value = firstLine;
+      renderAffiliateBox();
+      showToast('Judul diambil & produk dicocokkan!');
+    }
+
+    function saveAffiliateLink() {
+      const key = getResolvedAffKey();
+      const val = document.getElementById('affLinkInput').value.trim();
+      const savedLinks = JSON.parse(localStorage.getItem('edusejarah_aff_links') || '{}');
+      savedLinks[key] = val;
+      localStorage.setItem('edusejarah_aff_links', JSON.stringify(savedLinks));
+      updateAffiliatePreview();
+    }
+
+    function updateAffiliatePreview() {
+      const key = getResolvedAffKey();
+      const item = AFFILIATE_CATALOG[key] || AFFILIATE_CATALOG.buku;
+      const savedLinks = JSON.parse(localStorage.getItem('edusejarah_aff_links') || '{}');
+      const linkVal = savedLinks[key] || '[TEMPEL LINK AFFILIATE ANDA DI SINI]';
+      document.getElementById('affPreviewBox').value = item.template.replace('{LINK}', linkVal);
+    }
+
+    function renderAffiliateBox() {
+      const key = getResolvedAffKey();
+      const item = AFFILIATE_CATALOG[key] || AFFILIATE_CATALOG.buku;
+      const savedLinks = JSON.parse(localStorage.getItem('edusejarah_aff_links') || '{}');
+      document.getElementById('affLinkInput').value = savedLinks[key] || '';
+      document.getElementById('affMatchBanner').innerHTML =
+        `<strong>Rekomendasi Cocok: ${item.name}</strong><br>` +
+        `<span style="color:var(--muted);">Contoh produk: ${item.idea}<br>Alasan: ${item.reason}</span>`;
+      updateAffiliatePreview();
+    }
+
+    async function copyAffiliateComment() {
+      const box = document.getElementById('affPreviewBox');
+      const txt = box.value.trim();
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Pin Komentar Affiliate FB Pro tersalin!');
+      } catch {
+        box.select();
+        document.execCommand('copy');
+        showToast('Pin Komentar Affiliate FB Pro tersalin!');
+      }
+    }
+
+    renderAffiliateBox();
 
     // Highlight active mobile bottom nav on click
     document.querySelectorAll('.mobile-nav a').forEach((link) => {
